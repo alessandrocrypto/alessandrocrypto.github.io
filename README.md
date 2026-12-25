@@ -9,8 +9,9 @@ library is required.
 
 From this directory, run `python -m http.server 8765` and open
 `http://localhost:8765/`. The terminal call to action links to the HTTPS
-terminal at `https://lab.alessandrocryptolab.com/`. The terminal is protected
-by authentication at the reverse proxy.
+terminal at `https://lab.alessandrocryptolab.com/`. Public pages and data are
+available without a login. The reverse proxy blocks external management
+requests and diagnostic endpoints.
 
 `tools/make_pages.py` regenerates the language pages. `tools/make_globe.py`
 regenerates the local SVG fallback and the compact globe point data from the
