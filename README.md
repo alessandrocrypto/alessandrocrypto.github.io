@@ -8,10 +8,9 @@ library is required.
 ## Preview
 
 From this directory, run `python -m http.server 8765` and open
-`http://localhost:8765/`. The terminal call to action is currently an inactive
-label because the Contabo terminal and its HTTPS address are not ready. Before
-turning it into a link, verify the live HTTPS endpoint in a browser and replace
-the label on all three pages.
+`http://localhost:8765/`. The terminal call to action links to the HTTPS
+terminal at `https://lab.alessandrocryptolab.com/`. The terminal is protected
+by authentication at the reverse proxy.
 
 `tools/make_pages.py` regenerates the language pages. `tools/make_globe.py`
 regenerates the local SVG fallback and the compact globe point data from the

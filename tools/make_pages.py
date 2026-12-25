@@ -8,7 +8,7 @@ copy = {
         "file": "index.html", "title": "AlessandroCryptoLAB — исследования структуры рынка", "description": "AlessandroCryptoLAB — финансовая инженерия, алгоритмическая аналитика крипторынка и исследование рыночной динамики.",
         "strap": "MARKET STRUCTURE &nbsp; / &nbsp; DATA &nbsp; / &nbsp; RESEARCH", "headline": "Структура рынка.<br>Данные. <em>Аналитика.</em>",
         "intro": "Профессиональная экосистема алгоритмической аналитики крипторынка. Поиск формаций, рыночные фазы, торговые модели и исследование рыночной динамики.",
-        "terminal": "Аналитический терминал · скоро", "about": "О проекте", "tools": "Инструменты экосистемы", "status": "В разработке",
+        "terminal": "Открыть аналитический терминал", "about": "О проекте", "tools": "Инструменты экосистемы", "status": "В разработке",
         "cards": [("RADAR", "Поиск консолидаций и торговых формаций. Сигналы V5 и Legacy."), ("MARKET FIELD", "Рыночные фазы, MPE и структурное состояние рынка."), ("Trading Lab", "Торговые модели, виртуальные портфели и управление риском."), ("Market Analytics", "Новостное давление, волатильность и динамика рынка.")],
         "research": "Исследования и разработки", "research_text": "Финансовая инженерия, торговые алгоритмы, опционная аналитика и новые направления исследования рынка.",
         "telegram_sub": "Новости и обновления", "email": "Почта", "bot": "Бот волатильности", "footer": "Исследовательские инструменты. Не является инвестиционной рекомендацией.",
@@ -17,7 +17,7 @@ copy = {
         "file": "en.html", "title": "AlessandroCryptoLAB — Market Structure Research", "description": "AlessandroCryptoLAB — financial engineering, algorithmic crypto market analytics and research into market dynamics.",
         "strap": "MARKET STRUCTURE &nbsp; / &nbsp; DATA &nbsp; / &nbsp; RESEARCH", "headline": "Market structure.<br>Data. <em>Analytics.</em>",
         "intro": "A professional ecosystem for algorithmic crypto market analytics. Pattern discovery, market phases, trading models and research into market dynamics.",
-        "terminal": "Analytics terminal · coming soon", "about": "About the project", "tools": "Ecosystem tools", "status": "In development",
+        "terminal": "Open analytics terminal", "about": "About the project", "tools": "Ecosystem tools", "status": "In development",
         "cards": [("RADAR", "Consolidation and trading pattern discovery. V5 and Legacy signals."), ("MARKET FIELD", "Market phases, MPE and structural market state."), ("Trading Lab", "Trading models, virtual portfolios and risk management."), ("Market Analytics", "News pressure, volatility and market dynamics.")],
         "research": "Research & development", "research_text": "Financial engineering, trading algorithms, options analytics and new directions in market research.",
         "telegram_sub": "News and updates", "email": "Email", "bot": "Volatility bot", "footer": "Research tools. Not investment advice.",
@@ -26,7 +26,7 @@ copy = {
         "file": "it.html", "title": "AlessandroCryptoLAB — Ricerca sulla struttura del mercato", "description": "AlessandroCryptoLAB — ingegneria finanziaria, analisi algoritmica del mercato crypto e ricerca sulla dinamica dei mercati.",
         "strap": "MARKET STRUCTURE &nbsp; / &nbsp; DATA &nbsp; / &nbsp; RESEARCH", "headline": "Struttura del mercato.<br>Dati. <em>Analisi.</em>",
         "intro": "Un ecosistema professionale per l’analisi algoritmica del mercato crypto. Ricerca di pattern, fasi di mercato, modelli di trading e studio della dinamica dei mercati.",
-        "terminal": "Terminale analitico · prossimamente", "about": "Il progetto", "tools": "Strumenti dell’ecosistema", "status": "In sviluppo",
+        "terminal": "Apri il terminale analitico", "about": "Il progetto", "tools": "Strumenti dell’ecosistema", "status": "In sviluppo",
         "cards": [("RADAR", "Ricerca di consolidamenti e pattern di trading. Segnali V5 e Legacy."), ("MARKET FIELD", "Fasi di mercato, MPE e stato strutturale del mercato."), ("Trading Lab", "Modelli di trading, portafogli virtuali e gestione del rischio."), ("Market Analytics", "Pressione delle notizie, volatilità e dinamica del mercato.")],
         "research": "Ricerca e sviluppo", "research_text": "Ingegneria finanziaria, algoritmi di trading, analisi delle opzioni e nuove direzioni di ricerca sul mercato.",
         "telegram_sub": "Notizie e aggiornamenti", "email": "Email", "bot": "Bot sulla volatilità", "footer": "Strumenti di ricerca. Non costituisce una raccomandazione di investimento.",
@@ -73,7 +73,7 @@ for lang, c in copy.items():
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><img src="assets/globe.svg" width="700" height="540" alt=""><svg class="hero-chart" viewBox="0 0 650 130" preserveAspectRatio="none"><path d="M0 112 30 110 60 96 90 107 120 91 150 88 180 82 210 93 240 75 270 70 300 82 330 57 360 69 390 49 420 59 450 38 480 48 510 30 540 37 570 15 600 25 630 8"/>{''.join(f'<rect x="{x}" y="{y}" width="5" height="{h}" class="muted"/>' for x,y,h in ((70,77,30),(100,84,21),(145,58,27),(195,64,34),(238,47,35),(280,50,24),(325,37,35),(370,27,42),(418,18,37),(470,22,32),(520,10,37),(570,2,35)))}</svg><div class="hero-wave"></div></div>
-      <div class="hero-content"><p class="eyebrow">{c['strap']}</p><h1 id="hero-title">{c['headline']}</h1><p class="hero-copy">{c['intro']}</p><div class="hero-actions"><span class="primary-cta" aria-disabled="true">{c['terminal']}</span><a class="secondary-cta" href="#research">{c['about']}</a></div></div>
+      <div class="hero-content"><p class="eyebrow">{c['strap']}</p><h1 id="hero-title">{c['headline']}</h1><p class="hero-copy">{c['intro']}</p><div class="hero-actions"><a class="primary-cta" href="https://lab.alessandrocryptolab.com/">{c['terminal']}<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="secondary-cta" href="#research">{c['about']}</a></div></div>
     </section>
     <section aria-labelledby="tools-title"><h2 class="section-title" id="tools-title">{c['tools']}</h2><div class="cards">{cards}</div></section>
     <section class="research" id="research" aria-labelledby="research-title"><div class="research-art" aria-hidden="true"></div><div class="research-content"><p class="research-kicker">RESEARCH &amp; DEVELOPMENT</p><h2 id="research-title">{c['research']}</h2><p>{c['research_text']}</p></div></section>
