@@ -8,8 +8,8 @@ copy = {
         "file": "index.html", "title": "AlessandroCryptoLAB — исследования структуры рынка", "description": "AlessandroCryptoLAB — финансовая инженерия, алгоритмическая аналитика крипторынка и исследование рыночной динамики.",
         "strap": "MARKET STRUCTURE &nbsp; / &nbsp; DATA &nbsp; / &nbsp; RESEARCH", "headline": "Структура рынка.<br>Данные. <em>Аналитика.</em>",
         "intro": "Профессиональная экосистема алгоритмической аналитики крипторынка. Поиск формаций, рыночные фазы, торговые модели и исследование рыночной динамики.",
-        "terminal": "Открыть аналитический терминал", "about": "О проекте", "tools": "Инструменты экосистемы", "status": "Открыть →",
-        "cards": [("RADAR", "Сигналы V5 и Legacy, графики, история, результаты и статистика."), ("MARKET FIELD", "Поля 1m, 3m, 5m, 15m и текущие фазы рынка."), ("Trading Lab", "PAPER TRADING · четыре портфеля RADAR, MFD ON/OFF, Equity и сделки."), ("Market Analytics", "Действующий терминал анализа рынка и его инструменты.")],
+        "terminal": "Открыть аналитический терминал", "about": "О проекте", "tools": "Инструменты экосистемы", "status": "Открыть →", "coming": "В разработке",
+        "cards": [("RADAR", "PAPER TRADING · четыре портфеля V5/Legacy MFD ON/OFF, Equity, позиции и сделки."), ("MARKET FIELD", "Поля 1m, 3m, 5m, 15m и текущие фазы рынка."), ("Trading Lab", "Будущий самостоятельный торговый продукт экосистемы."), ("Market Analytics", "Будущий продукт для анализа и исследования рынка.")],
         "research": "Исследования и разработки", "research_text": "Финансовая инженерия, торговые алгоритмы, опционная аналитика и новые направления исследования рынка.",
         "telegram_sub": "Новости и обновления", "email": "Почта", "bot": "Бот волатильности", "footer": "Исследовательские инструменты. Не является инвестиционной рекомендацией.",
     },
@@ -17,8 +17,8 @@ copy = {
         "file": "en.html", "title": "AlessandroCryptoLAB — Market Structure Research", "description": "AlessandroCryptoLAB — financial engineering, algorithmic crypto market analytics and research into market dynamics.",
         "strap": "MARKET STRUCTURE &nbsp; / &nbsp; DATA &nbsp; / &nbsp; RESEARCH", "headline": "Market structure.<br>Data. <em>Analytics.</em>",
         "intro": "A professional ecosystem for algorithmic crypto market analytics. Pattern discovery, market phases, trading models and research into market dynamics.",
-        "terminal": "Open analytics terminal", "about": "About the project", "tools": "Ecosystem tools", "status": "Open →",
-        "cards": [("RADAR", "V5 and Legacy signals, charts, history, outcomes and statistics."), ("MARKET FIELD", "Live 1m, 3m, 5m and 15m fields and market phases."), ("Trading Lab", "PAPER TRADING · four RADAR portfolios, MFD ON/OFF, equity and trades."), ("Market Analytics", "Live market analysis terminal and its tools.")],
+        "terminal": "Open analytics terminal", "about": "About the project", "tools": "Ecosystem tools", "status": "Open →", "coming": "In development",
+        "cards": [("RADAR", "PAPER TRADING · four V5/Legacy MFD ON/OFF portfolios, equity, positions and trades."), ("MARKET FIELD", "Live 1m, 3m, 5m and 15m fields and market phases."), ("Trading Lab", "A future standalone trading product in the ecosystem."), ("Market Analytics", "A future product for market analysis and research.")],
         "research": "Research & development", "research_text": "Financial engineering, trading algorithms, options analytics and new directions in market research.",
         "telegram_sub": "News and updates", "email": "Email", "bot": "Volatility bot", "footer": "Research tools. Not investment advice.",
     },
@@ -26,8 +26,8 @@ copy = {
         "file": "it.html", "title": "AlessandroCryptoLAB — Ricerca sulla struttura del mercato", "description": "AlessandroCryptoLAB — ingegneria finanziaria, analisi algoritmica del mercato crypto e ricerca sulla dinamica dei mercati.",
         "strap": "MARKET STRUCTURE &nbsp; / &nbsp; DATA &nbsp; / &nbsp; RESEARCH", "headline": "Struttura del mercato.<br>Dati. <em>Analisi.</em>",
         "intro": "Un ecosistema professionale per l’analisi algoritmica del mercato crypto. Ricerca di pattern, fasi di mercato, modelli di trading e studio della dinamica dei mercati.",
-        "terminal": "Apri il terminale analitico", "about": "Il progetto", "tools": "Strumenti dell’ecosistema", "status": "Apri →",
-        "cards": [("RADAR", "Segnali V5 e Legacy, grafici, storico, risultati e statistiche."), ("MARKET FIELD", "Campi 1m, 3m, 5m e 15m e fasi di mercato aggiornate."), ("Trading Lab", "PAPER TRADING · quattro portafogli RADAR, MFD ON/OFF, equity e operazioni."), ("Market Analytics", "Terminale attivo di analisi del mercato e relativi strumenti.")],
+        "terminal": "Apri il terminale analitico", "about": "Il progetto", "tools": "Strumenti dell’ecosistema", "status": "Apri →", "coming": "In sviluppo",
+        "cards": [("RADAR", "PAPER TRADING · quattro portafogli V5/Legacy MFD ON/OFF, equity, posizioni e operazioni."), ("MARKET FIELD", "Campi 1m, 3m, 5m e 15m e fasi di mercato aggiornate."), ("Trading Lab", "Un futuro prodotto autonomo di trading dell’ecosistema."), ("Market Analytics", "Un futuro prodotto per l’analisi e la ricerca di mercato.")],
         "research": "Ricerca e sviluppo", "research_text": "Ingegneria finanziaria, algoritmi di trading, analisi delle opzioni e nuove direzioni di ricerca sul mercato.",
         "telegram_sub": "Notizie e aggiornamenti", "email": "Email", "bot": "Bot sulla volatilità", "footer": "Strumenti di ricerca. Non costituisce una raccomandazione di investimento.",
     },
@@ -48,13 +48,18 @@ symbols = '''<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;wi
 card_urls = (
     "https://lab.alessandrocryptolab.com/radar/",
     "https://lab.alessandrocryptolab.com/market-field/",
-    "https://lab.alessandrocryptolab.com/trading/",
-    "https://lab.alessandrocryptolab.com/",
+    None,
+    None,
 )
 
 for lang, c in copy.items():
     languages = ''.join(f'<a href="{copy[k]["file"]}" hreflang="{k}" lang="{k}"' + (' class="active" aria-current="page"' if k == lang else '') + f'>{k.upper()}</a>' for k in ("ru", "en", "it"))
-    cards = ''.join(f'<a class="info-card" href="{url}"><svg class="card-icon" aria-hidden="true"><use href="#{icon}"/></svg><h3>{name}</h3><p>{description}</p><span class="card-note">{c["status"]}</span></a>' for (name, description), icon, url in zip(c["cards"], ("radar", "layers", "candles", "analytics"), card_urls))
+    cards = ''
+    for (name, description), icon, url in zip(c["cards"], ("radar", "layers", "candles", "analytics"), card_urls):
+        tag = 'a' if url else 'div'
+        href = f' href="{url}"' if url else ''
+        note = c['status'] if url else c['coming']
+        cards += f'<{tag} class="info-card"{href}><svg class="card-icon" aria-hidden="true"><use href="#{icon}"/></svg><h3>{name}</h3><p>{description}</p><span class="card-note">{note}</span></{tag}>'
     page = f'''<!doctype html>
 <html lang="{lang}">
 <head>

@@ -13,18 +13,18 @@ terminal at `https://lab.alessandrocryptolab.com/`. Public pages and data are
 available without a login. The reverse proxy blocks external management
 requests and diagnostic endpoints.
 
-The four cards link to existing read-only HTTPS interfaces on Contabo:
+Two cards link to existing read-only HTTPS interfaces on Contabo:
 
-- RADAR: `https://lab.alessandrocryptolab.com/radar/` (Signal Tracker)
+- RADAR: `https://lab.alessandrocryptolab.com/radar/` (original Trading Dashboard 2.0, four PAPER portfolios)
 - MARKET FIELD: `https://lab.alessandrocryptolab.com/market-field/` (MPE)
-- Trading Lab: `https://lab.alessandrocryptolab.com/trading/` (four PAPER portfolios)
-- Market Analytics: `https://lab.alessandrocryptolab.com/` (analytics terminal)
+
+Trading Lab and Market Analytics are informational cards for future products.
+The main call to action still opens the existing analytics terminal.
 
 These are live services, not copies in the GitHub Pages repository. The
 landing page remains a draft until HQ approves its visual design.
-`ops/radar_status.py` publishes a small, sanitized V5/Legacy status file once
-per minute on the VPS; the existing Tracker report displays it beside its live
-signal history. Scanner processes and trading logic are unchanged.
+The previous Signal Tracker report is no longer the public RADAR entry point.
+Scanner processes and trading logic are unchanged.
 
 `tools/make_pages.py` regenerates the language pages. `tools/make_globe.py`
 regenerates the local SVG fallback and the compact globe point data from the
