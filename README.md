@@ -22,6 +22,9 @@ The four cards link to existing read-only HTTPS interfaces on Contabo:
 
 These are live services, not copies in the GitHub Pages repository. The
 landing page remains a draft until HQ approves its visual design.
+`ops/radar_status.py` publishes a small, sanitized V5/Legacy status file once
+per minute on the VPS; the existing Tracker report displays it beside its live
+signal history. Scanner processes and trading logic are unchanged.
 
 `tools/make_pages.py` regenerates the language pages. `tools/make_globe.py`
 regenerates the local SVG fallback and the compact globe point data from the
