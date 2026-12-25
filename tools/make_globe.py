@@ -65,3 +65,18 @@ parts.append('</g><circle cx="350" cy="260" r="216" stroke="#b2ebed" stroke-opac
 parts.append('<path d="M123 268a228 228 0 0 1 437-86" stroke="#9ce4e8" stroke-opacity=".55" stroke-width="1.3"/><circle cx="161" cy="146" r="3" fill="#d5ffff"/><circle cx="161" cy="146" r="8" fill="#9de3e5" opacity=".1"/>')
 parts.append('</svg>')
 (root / "assets/globe.svg").write_text(''.join(parts), encoding="utf-8")
+
+# The same land sample points, including the hidden hemisphere, drive the
+# lightweight orthographic canvas rotation. Keep the SVG as the no-JS and
+# reduced-motion fallback.
+points = []
+for lat in range(-76, 81, 3):
+    step = 3.2 / max(.45, math.cos(math.radians(lat)))
+    lon = -180.0 + (lat % 2)*.7
+    while lon < 180:
+        if land(lon, lat):
+            points.append([round(lon, 1), lat])
+        lon += step
+(root / "assets/globe-points.json").write_text(
+    json.dumps(points, separators=(",", ":")), encoding="utf-8"
+)

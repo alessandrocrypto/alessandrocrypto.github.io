@@ -7,3 +7,4 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .hero{overflow:hidden}
 .info-card{display:flex;flex-direction:column}.card-icon{flex:none}.card-note{position:relative;bottom:auto;left:auto;margin-top:auto;padding-top:16px}@media(max-width:640px){.info-card{min-height:310px}}
+.hero-art img{animation:none}.hero-art .globe-canvas{position:absolute;right:1%;top:6px;width:96%;height:auto;opacity:.94;filter:drop-shadow(0 0 21px rgba(89,190,204,.15));display:none}.hero-art.globe-live img{display:none}.hero-art.globe-live .globe-canvas{display:block}@media(max-width:640px){.hero-art .globe-canvas{right:0;width:85%}}
