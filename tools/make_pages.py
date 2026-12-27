@@ -72,7 +72,7 @@ for lang, c in copy.items():
   <link rel="alternate" hreflang="ru" href="https://alessandrocryptolab.com/">
   <link rel="alternate" hreflang="en" href="https://alessandrocryptolab.com/en.html">
   <link rel="alternate" hreflang="it" href="https://alessandrocryptolab.com/it.html">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=mobile-hero-20261227">
   <script defer src="assets/site.js"></script>
 </head>
 <body>
