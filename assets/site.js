@@ -14,8 +14,9 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
 // rotating sphere. The SVG remains visible if JS/data loading is unavailable.
 const globeArt = document.querySelector('.hero-art');
 const globeImage = globeArt?.querySelector('img[src="assets/globe.svg"]');
+const globeOrbit = globeArt?.querySelector('.hero-orbit');
 
-if (globeArt && globeImage && 'IntersectionObserver' in window) {
+if (globeArt && globeImage && globeOrbit && 'IntersectionObserver' in window) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const rad = Math.PI / 180;
   const tilt = 14 * rad;
@@ -25,7 +26,13 @@ if (globeArt && globeImage && 'IntersectionObserver' in window) {
   const centerY = 260;
   const radius = 216;
   const revolutionMs = 60000;
+  const satelliteRevolutionMs = 14000;
+  const satelliteStartAngle = Math.atan2(-.52, -.84);
   const frameIntervalMs = 1000 / 30;
+  const satellite = document.createElement('span');
+  satellite.className = 'hero-satellite';
+  satellite.setAttribute('aria-hidden', 'true');
+  globeArt.append(satellite);
   const gridLines = [];
   let landPoints;
   let canvas;
@@ -33,10 +40,51 @@ if (globeArt && globeImage && 'IntersectionObserver' in window) {
   let background;
   let frame = 0;
   let elapsed = 0;
+  let satelliteElapsed = 0;
   let previousTime = 0;
   let previousDraw = 0;
   let inView = false;
   let loading = false;
+  let orbitGeometry;
+
+  const updateOrbitGeometry = () => {
+    const transform = getComputedStyle(globeOrbit).transform.match(/^matrix\(([^)]+)\)$/);
+    const matrix = transform?.[1].split(',').map(Number);
+    const left = globeOrbit.offsetLeft;
+    const top = globeOrbit.offsetTop;
+    const width = globeOrbit.offsetWidth;
+    const height = globeOrbit.offsetHeight;
+    orbitGeometry = {
+      left,
+      top,
+      width,
+      height,
+      centerX: left + width / 2,
+      centerY: top + height / 2,
+      radiusX: width / 2,
+      radiusY: height / 2,
+      cos: matrix?.[0] ?? Math.cos(-25 * rad),
+      sin: matrix?.[1] ?? Math.sin(-25 * rad),
+    };
+  };
+
+  const drawSatellite = () => {
+    if (!orbitGeometry ||
+        orbitGeometry.left !== globeOrbit.offsetLeft ||
+        orbitGeometry.top !== globeOrbit.offsetTop ||
+        orbitGeometry.width !== globeOrbit.offsetWidth ||
+        orbitGeometry.height !== globeOrbit.offsetHeight) updateOrbitGeometry();
+    const angle = satelliteStartAngle + satelliteElapsed / satelliteRevolutionMs * Math.PI * 2;
+    const x = orbitGeometry.radiusX * Math.cos(angle);
+    const y = orbitGeometry.radiusY * Math.sin(angle);
+    const left = orbitGeometry.centerX + x * orbitGeometry.cos - y * orbitGeometry.sin - 2.5;
+    const top = orbitGeometry.centerY + x * orbitGeometry.sin + y * orbitGeometry.cos - 2.5;
+    satellite.style.transform = `translate3d(${left.toFixed(2)}px, ${top.toFixed(2)}px, 0)`;
+    satellite.style.setProperty('--satellite-opacity', Math.sin(angle) < 0 ? '1' : '0');
+  };
+  const refreshOrbit = () => { updateOrbitGeometry(); drawSatellite(); };
+  window.addEventListener('resize', refreshOrbit, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(refreshOrbit).observe(globeOrbit);
 
   const surfacePoint = (lon, lat) => {
     const latitude = lat * rad;
@@ -119,14 +167,19 @@ if (globeArt && globeImage && 'IntersectionObserver' in window) {
     context.stroke();
   };
 
-  const shouldRun = () => context && inView && !document.hidden && !motion.matches;
+  const shouldRun = () => inView && !document.hidden && !motion.matches;
   const tick = (time) => {
     frame = 0;
     if (!shouldRun()) return;
-    if (previousTime) elapsed = (elapsed + time - previousTime) % revolutionMs;
+    if (previousTime) {
+      const delta = time - previousTime;
+      elapsed = (elapsed + delta) % revolutionMs;
+      satelliteElapsed = (satelliteElapsed + delta) % satelliteRevolutionMs;
+    }
     previousTime = time;
     if (!previousDraw || time - previousDraw >= frameIntervalMs - 1) {
-      draw();
+      if (context) draw();
+      drawSatellite();
       previousDraw = time;
     }
     frame = requestAnimationFrame(tick);
@@ -139,8 +192,11 @@ if (globeArt && globeImage && 'IntersectionObserver' in window) {
       globeArt.classList.add('globe-live');
     }
     if (shouldRun()) {
+      drawSatellite();
+      globeArt.classList.add('satellite-live');
       if (!frame) frame = requestAnimationFrame(tick);
     } else {
+      globeArt.classList.remove('satellite-live');
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       previousTime = 0;

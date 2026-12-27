@@ -17,3 +17,6 @@
   .hero-chart{right:2%;bottom:0;width:96%;height:90px}
   .hero-wave{right:3%;bottom:0;width:94%;height:100px}
 }
+.hero-art .hero-satellite{position:absolute;z-index:2;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#c9ffff;box-shadow:0 0 10px 3px #8cd9e5;opacity:0;pointer-events:none;transition:opacity .28s ease;will-change:transform,opacity}
+.hero-art.satellite-live .hero-satellite{opacity:var(--satellite-opacity,0)}
+.hero-art.satellite-live .hero-orbit::after{opacity:0}
