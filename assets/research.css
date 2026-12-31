@@ -16,9 +16,8 @@
 .publication-edition{margin:0 0 31px;color:#9eb6bd;font-size:12px;line-height:1.6}
 .publication-body h3{margin:0 0 11px;color:#dcebed;font-size:15px;font-weight:600}
 .publication-abstract{max-width:570px;margin:0;color:#bdcdd2;font-size:15px;line-height:1.7}
-.publication-actions{display:flex;flex-wrap:wrap;gap:12px;margin:31px 0 18px}
+.publication-actions{display:flex;flex-wrap:wrap;gap:12px;margin:31px 0 0}
 .publication-actions .primary-cta,.publication-actions .secondary-cta{min-height:44px}
-.publication-note{margin:0;color:#829da6;font-size:12px;line-height:1.55}
 .library-footer{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0 42px;border-top:1px solid rgba(149,184,197,.2);color:#829ba4;font-size:11px;line-height:1.5}
 .library-footer span:first-child{letter-spacing:.16em}
 .library-back:focus-visible,.publication-actions a:focus-visible,.langs a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
