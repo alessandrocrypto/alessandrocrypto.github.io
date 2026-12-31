@@ -20,3 +20,5 @@
 .hero-art .hero-satellite{position:absolute;z-index:2;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#c9ffff;box-shadow:0 0 10px 3px #8cd9e5;opacity:0;pointer-events:none;transition:opacity .28s ease;will-change:transform,opacity}
 .hero-art.satellite-live .hero-satellite{opacity:var(--satellite-opacity,0)}
 .hero-art.satellite-live .hero-orbit::after{opacity:0}
+a.research{color:inherit;text-decoration:none;cursor:pointer}
+a.research:focus-visible{outline:2px solid var(--accent);outline-offset:4px}

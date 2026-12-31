@@ -72,7 +72,7 @@ for lang, c in copy.items():
   <link rel="alternate" hreflang="ru" href="https://alessandrocryptolab.com/">
   <link rel="alternate" hreflang="en" href="https://alessandrocryptolab.com/en.html">
   <link rel="alternate" hreflang="it" href="https://alessandrocryptolab.com/it.html">
-  <link rel="stylesheet" href="assets/site.css?v=orbit-001">
+  <link rel="stylesheet" href="assets/site.css?v=research-library-001">
   <script defer src="assets/site.js?v=orbit-001"></script>
 </head>
 <body>
@@ -88,7 +88,7 @@ for lang, c in copy.items():
       <div class="hero-content"><p class="eyebrow">{c['strap']}</p><h1 id="hero-title">{c['headline']}</h1><p class="hero-copy">{c['intro']}</p><div class="hero-actions"><a class="primary-cta" href="https://lab.alessandrocryptolab.com/">{c['terminal']}<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="secondary-cta" href="{'about.html' if lang == 'ru' else 'about-en.html' if lang == 'en' else 'about-it.html'}">{c['about']}</a></div></div>
     </section>
     <section aria-labelledby="tools-title"><h2 class="section-title" id="tools-title">{c['tools']}</h2><div class="cards">{cards}</div></section>
-    <section class="research" id="research" aria-labelledby="research-title"><div class="research-art" aria-hidden="true"></div><div class="research-content"><p class="research-kicker">RESEARCH &amp; DEVELOPMENT</p><h2 id="research-title">{c['research']}</h2><p>{c['research_text']}</p></div></section>
+    <a class="research" id="research" href="{'research.html' if lang == 'ru' else 'research-en.html' if lang == 'en' else 'research-it.html'}" aria-labelledby="research-title"><div class="research-art" aria-hidden="true"></div><div class="research-content"><p class="research-kicker">RESEARCH &amp; DEVELOPMENT</p><h2 id="research-title">{c['research']}</h2><p>{c['research_text']}</p></div></a>
   </main>
   <footer class="site-footer" id="contact"><div class="footer-main"><a class="footer-brand" href="{c['file']}" aria-label="AlessandroCryptoLAB"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span><span class="brand-name">AlessandroCrypto<span>LAB</span></span><small>FINANCIAL RESEARCH CENTER</small></span></a><a class="footer-item" href="https://t.me/AlessandroCryptoLab" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#telegram"/></svg><span><strong>Telegram</strong><small>{c['telegram_sub']}</small></span></a><a class="footer-item" href="mailto:alessandrocryptolab@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg><span><strong>{c['email']}</strong><small>alessandrocryptolab@gmail.com</small></span></a><div class="social"><a href="https://github.com/alessandrocrypto/alessandrocrypto.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a><a href="https://t.me/Help_Volatility_Bot" target="_blank" rel="noopener noreferrer" aria-label="{c['bot']}"><svg aria-hidden="true"><use href="#telegram"/></svg></a></div></div><div class="footer-bottom"><span>RESEARCH &nbsp; / &nbsp; ANALYTICS &nbsp; / &nbsp; SYSTEMS</span><span>{c['footer']}</span></div></footer>
 </div>
